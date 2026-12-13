@@ -2,7 +2,7 @@
 
 A minimal, modular implementation of **Earth-Agent** ([arXiv:2509.23141v3](https://arxiv.org/abs/2509.23141)) built to evaluate and improve **local LLM agentic capabilities** on multi-modal Earth Observation (EO) tasks using consumer hardware (**RTX 4050 6GB VRAM, i7, 16GB RAM**).
 
-Instead of loading 104 tools and multiple heavy vision models into VRAM, this project adapts **18 lightweight, CPU-friendly EO tools** behind a **swappable OpenAI-compatible LLM connector** (local Ollama first, online APIs anytime) and evaluates on a **5-task real subset** selectively fetched from [`Sssunset/Earth-Bench`](https://huggingface.co/datasets/Sssunset/Earth-Bench).
+Instead of loading 104 tools and multiple heavy vision models into VRAM, this project adapts **35 lightweight, CPU-friendly EO tools** (covering all 44 tools required by Earth-Bench-Lite) behind a **swappable OpenAI-compatible LLM connector** (local Ollama first, online APIs anytime) and evaluates on the **60-task Earth-Bench-Lite subset** selectively fetched from [`Sssunset/Earth-Bench`](https://huggingface.co/datasets/Sssunset/Earth-Bench).
 
 ---
 
@@ -12,16 +12,19 @@ Instead of loading 104 tools and multiple heavy vision models into VRAM, this pr
 2. Agentic-Earth-Observation/
 ├── config.py                   # Swappable model presets (Ollama & online APIs) and paths
 ├── llm_connector.py            # Unified OpenAI-compatible connector (chat, tool calling, vision, latency)
-├── tools.py                    # @register_tool registry + 18 EO tools across 5 kits + image selection
+├── tools.py                    # @register_tool registry + 35 EO tools across 6 kits + image selection
 ├── agent.py                    # ReAct-style POMDP loop (standard & structured prompt modes)
 ├── evaluator.py                # Dual-level metrics (Accuracy, Efficiency, TAO, TIO, TEM, Param Acc + Errors)
 ├── run.py                      # CLI runner for smoke checks, benchmark runs, and custom queries
 ├── requirements.txt            # Minimal dependencies (numpy, scipy, pillow, tifffile, requests)
-├── .gitignore                  # Ignores __pycache__, outputs/, and downloaded benchmark/images/
+├── .gitignore                  # Ignores __pycache__, outputs/workspace/, and downloaded benchmark images
 └── benchmark/
-    ├── fetch_earth_bench.py    # Selectively downloads 5 real Earth-Bench tasks & images (avoids ~11 GB clone)
-    ├── questions.json          # Real questions, choices, ground-truth answers, and reference tool steps
-    └── images/                 # Downloaded Earth-Bench question folders (question3, 52, 112, 186, 191)
+    ├── fetch_earth_bench.py    # Downloads 5-task mini5 or 60-task Earth-Bench-Lite (avoids ~11 GB clone)
+    ├── questions.json          # 5-task smoke benchmark
+    ├── images/                 # 5-task images
+    └── earth_bench_lite/       # 60-task Earth-Bench-Lite (20 Spectrum, 20 Products, 20 RGB)
+        ├── questions.json
+        └── images/
 ```
 
 ---
@@ -31,20 +34,20 @@ Instead of loading 104 tools and multiple heavy vision models into VRAM, this pr
 - **Zero VRAM conflict with Ollama**: All spectral, product, statistical, and time-series tools run on CPU (`numpy`, `scipy`, `tifffile`, `pillow`), keeping the full 6GB VRAM available for the local Ollama LLM.
 - **Batch-capable tools**: Tools like `compute_tvdi`, `estimate_lst_single_channel`, `calc_image_stats`, and `calculate_threshold_ratio` process image batches in one call to cut LLM round-trips and latency.
 - **Swappable LLM Connector**: `LLMConnector` uses `/v1/chat/completions` for both local Ollama (`http://localhost:11434/v1`) and online APIs (OpenAI, Gemini, DeepSeek), with a fallback text tool-call parser for smaller local models.
-- **Dual-Level Research Evaluation**: Tracks End-to-End (`Accuracy`, `Efficiency`), Step-by-Step trajectory alignment (`TAO`, `TIO`, `TEM`, `Param Accuracy`), and Appendix D error taxonomy (`tool_hallucination`, `file_hallucination`, `invalid_parameters`, `max_steps_reached`, `execution_error`).
+- **Dual-Level & Paper-Style Research Evaluation**: Tracks End-to-End (`Accuracy`, `Efficiency`), Step-by-Step trajectory alignment (`TAO`, `TIO`, `TEM`, `Param Accuracy`), **Fine-Grained Error Analysis** (Appendix D), **Latency Breakdown & Batch Optimization** (Appendix E), and **Scalability by Tool Call Count** (Appendix F).
 
 ---
 
-## 18 Standard EO Tools
+## 35 Standard EO Tools
 
 | Category | Tools |
 |---|---|
-| **Selection** | `list_images`, `inspect_image_metadata` |
-| **Index** | `calculate_ndvi`, `calculate_ndwi`, `calculate_ndbi`, `compute_tvdi` |
-| **Inversion** | `estimate_lst_single_channel`, `estimate_lst_split_window` |
-| **Perception** | `threshold_segmentation`, `detect_change_mask`, `count_connected_components`, `inspect_rgb_image` |
-| **Analysis** | `compute_linear_trend`, `mann_kendall_trend`, `count_spikes` |
-| **Statistics** | `calc_image_stats`, `calculate_threshold_ratio`, `arithmetic_op` |
+| **Selection (2)** | `list_images`, `inspect_image_metadata` |
+| **Index (5)** | `calculate_ndvi`, `calculate_ndwi`, `calculate_ndbi`, `calculate_ndsi`, `compute_tvdi` |
+| **Inversion (7)** | `estimate_lst_single_channel`, `estimate_lst_split_window`, `estimate_lst_ttm`, `estimate_lst_tes`, `compute_pwv_band_ratio`, `compute_ati`, `calc_lst_by_ndvi` |
+| **Perception & Geometry (8)** | `run_rgb_perception_model`, `threshold_segmentation`, `detect_change_mask`, `count_connected_components`, `inspect_rgb_image`, `bboxes_to_centroids`, `centroid_distance_extremes`, `calculate_bbox_area` |
+| **Analysis (3)** | `compute_linear_trend`, `mann_kendall_trend`, `count_spikes` |
+| **Statistics & Raster Math (10)** | `calc_image_stats`, `calculate_threshold_ratio`, `subtract_images`, `calculate_area`, `calc_masked_mean`, `evaluate_multi_band_conditions`, `image_division_mean`, `get_image_percentile`, `find_extremum_with_index`, `arithmetic_op` |
 
 ---
 
@@ -63,13 +66,18 @@ ollama pull qwen2.5:7b
 ```
 *(Optional for RGB visual inspection on `question191`: `ollama pull qwen2.5vl:3b`)*
 
-### Fetch the 5 Real Earth-Bench Tasks
+### Fetch the Benchmarks
 
-Downloads only 5 diverse tasks (`question3`, `question52`, `question112`, `question186`, `question191`) across **Products**, **Spectrum**, and **RGB** from `Sssunset/Earth-Bench` + `opendatalab/Earth-Agent`:
-
+5-task smoke subset (`benchmark/`):
 ```bat
-python benchmark\fetch_earth_bench.py --num 5 --max-images 20
-python run.py --smoke-check
+python benchmark\fetch_earth_bench.py --preset mini5 --max-images 20
+python run.py --benchmark mini5 --smoke-check
+```
+
+60-task **Earth-Bench-Lite** subset (`benchmark/earth_bench_lite/`, 20 Spectrum + 20 Products + 20 RGB):
+```bat
+python benchmark\fetch_earth_bench.py --preset lite --max-images 20
+python run.py --benchmark lite --smoke-check
 ```
 
 ---
@@ -80,12 +88,12 @@ python run.py --smoke-check
 
 Single task (accepts `question112` or `q112`):
 ```bat
-python run.py --model ollama_qwen25_7b --question-id question112
+python run.py --benchmark lite --model ollama_qwen25_7b --question-id question112
 ```
 
-All 5 real Earth-Bench tasks (saves full trajectories and metrics to `outputs/`):
+All 60 Earth-Bench-Lite tasks (saves full trajectories, timings, and metrics to `outputs/`):
 ```bat
-python run.py --model ollama_qwen25_7b
+python run.py --benchmark lite --model ollama_qwen25_7b
 ```
 
 Compare prompt strategies for agentic capability research (`standard` vs `structured`):

@@ -1,0 +1,154 @@
+{
+  "model": "ollama_qwen25_7b",
+  "prompt_mode": "standard",
+  "summary": {
+    "overall": {
+      "count": 1,
+      "accuracy": 1.0,
+      "efficiency": 1.3333,
+      "tao": 1.0,
+      "tio": 1.0,
+      "tem": 0.3333,
+      "param_accuracy": 0.3333
+    },
+    "by_modality": {
+      "Spectrum": {
+        "count": 1,
+        "accuracy": 1.0,
+        "efficiency": 1.3333,
+        "tao": 1.0,
+        "tio": 1.0,
+        "tem": 0.3333,
+        "param_accuracy": 0.3333
+      }
+    },
+    "error_taxonomy": {}
+  },
+  "runs": [
+    {
+      "question": {
+        "id": "q1",
+        "category": "Vegetation Monitoring",
+        "modality": "Spectrum",
+        "images_dir": "benchmark/images/q1",
+        "relevant_images": [
+          "scene_B4_red.tif",
+          "scene_B5_nir.tif"
+        ],
+        "question": "Using the Red (B4) and NIR (B5) spectral bands in the folder, calculate the NDVI image and determine what percentage of pixels represent dense vegetation (NDVI > 0.3).",
+        "choices": {
+          "A": "19.06%",
+          "B": "39.06%",
+          "C": "57.06%",
+          "D": "74.06%"
+        },
+        "answer": "B",
+        "reference_steps": [
+          {
+            "tool": "list_images",
+            "args": {
+              "dir_path": "benchmark/images/q1"
+            }
+          },
+          {
+            "tool": "calculate_ndvi",
+            "args": {
+              "nir_paths": [
+                "benchmark/images/q1/scene_B5_nir.tif"
+              ],
+              "red_paths": [
+                "benchmark/images/q1/scene_B4_red.tif"
+              ],
+              "output_dir": "q1"
+            }
+          },
+          {
+            "tool": "calculate_threshold_ratio",
+            "args": {
+              "value_threshold": 0.3,
+              "mode": "above"
+            }
+          }
+        ]
+      },
+      "result": {
+        "predicted_answer": "B",
+        "raw_final_response": "Final Answer: B",
+        "trajectory": [
+          {
+            "step": 1,
+            "tool": "list_images",
+            "args": {
+              "dir_path": "benchmark/images/q1"
+            },
+            "output": "[\"benchmark/images/q1/scene_B3_green.tif\", \"benchmark/images/q1/scene_B4_red.tif\", \"benchmark/images/q1/scene_B5_nir.tif\", \"benchmark/images/q1/unrelated_thermal_BT10.tif\"]",
+            "ok": true,
+            "error_type": null,
+            "tool_latency": 0.0013
+          },
+          {
+            "step": 2,
+            "tool": "inspect_image_metadata",
+            "args": {
+              "image_paths": [
+                "benchmark/images/q1/scene_B4_red.tif",
+                "benchmark/images/q1/scene_B5_nir.tif"
+              ]
+            },
+            "output": "[{\"path\": \"benchmark/images/q1/scene_B4_red.tif\", \"shape\": [64, 64], \"min\": 600.0, \"max\": 1261.7703, \"mean\": 965.5084, \"modality_hint\": \"Spectrum (raw band)\"}, {\"path\": \"benchmark/images/q1/scene_B5_nir.tif\", \"shape\": [64, 64], \"min\": 1331.8258, \"max\": 3200.0, \"mean\": 2103.2378, \"modality_hint\": \"Spectrum (raw band)\"}]",
+            "ok": true,
+            "error_type": null,
+            "tool_latency": 0.0063
+          },
+          {
+            "step": 3,
+            "tool": "calculate_ndvi",
+            "args": {
+              "nir_paths": [
+                "benchmark/images/q1/scene_B5_nir.tif"
+              ],
+              "red_paths": [
+                "benchmark/images/q1/scene_B4_red.tif"
+              ],
+              "output_dir": "ndvi_output"
+            },
+            "output": "[\"outputs/workspace/ndvi_output/ndvi_00_scene_B5_nir.tif\"]",
+            "ok": true,
+            "error_type": null,
+            "tool_latency": 0.0052
+          },
+          {
+            "step": 4,
+            "tool": "calculate_threshold_ratio",
+            "args": {
+              "image_paths": [
+                "outputs/workspace/ndvi_output/ndvi_00_scene_B5_nir.tif"
+              ],
+              "value_threshold": 0.3,
+              "mode": "above"
+            },
+            "output": "{\"per_image\": [{\"path\": \"outputs/workspace/ndvi_output/ndvi_00_scene_B5_nir.tif\", \"percent\": 39.0625, \"exceeds_ratio_threshold\": false}], \"average_percent\": 39.0625}",
+            "ok": true,
+            "error_type": null,
+            "tool_latency": 0.0103
+          }
+        ],
+        "errors": [],
+        "num_tool_calls": 4,
+        "llm_latency_sec": 60.706,
+        "tool_latency_sec": 0.023
+      },
+      "evaluation": {
+        "id": "q1",
+        "modality": "Spectrum",
+        "accuracy": 1.0,
+        "efficiency": 1.3333,
+        "tao": 1.0,
+        "tio": 1.0,
+        "tem": 0.3333,
+        "param_accuracy": 0.3333,
+        "error_counts": {}
+      }
+    }
+  ]
+}

@@ -6,6 +6,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 BENCHMARK_DIR = BASE_DIR / "benchmark"
 QUESTIONS_FILE = BENCHMARK_DIR / "questions.json"
+LITE_QUESTIONS_FILE = BENCHMARK_DIR / "earth_bench_lite" / "questions.json"
 OUTPUT_DIR = BASE_DIR / "outputs"
 WORKSPACE_DIR = OUTPUT_DIR / "workspace"
 

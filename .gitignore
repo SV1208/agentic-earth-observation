@@ -1,5 +1,6 @@
 __pycache__/
 *.py[cod]
 .env
-outputs/
+outputs/workspace/
 benchmark/images/
+benchmark/earth_bench_lite/images/

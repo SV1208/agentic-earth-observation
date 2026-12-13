@@ -1,0 +1,115 @@
+{
+  "model": "ollama_qwen25_7b",
+  "prompt_mode": "standard",
+  "summary": {
+    "overall": {
+      "count": 1,
+      "accuracy": 1.0,
+      "efficiency": 0.6667,
+      "tao": 0.6667,
+      "tio": 0.6667,
+      "tem": 0.6667,
+      "param_accuracy": 0.6667
+    },
+    "by_modality": {
+      "Products": {
+        "count": 1,
+        "accuracy": 1.0,
+        "efficiency": 0.6667,
+        "tao": 0.6667,
+        "tio": 0.6667,
+        "tem": 0.6667,
+        "param_accuracy": 0.6667
+      }
+    },
+    "error_taxonomy": {}
+  },
+  "runs": [
+    {
+      "question": {
+        "id": "question112",
+        "source": "Sssunset/Earth-Bench",
+        "regime": "Autonomous Planning",
+        "modality": "Products",
+        "images_dir": "benchmark/images/question112",
+        "question": "Analyze the nighttime light intensity trend in Leon (2013-2024) using linear regression.",
+        "choices": {
+          "A": "Slope: 0.10; Intercept: 1.85",
+          "B": "Slope: 0.12; Intercept: 1.96",
+          "C": "Slope: 0.14; Intercept: 2.05",
+          "D": "Slope: 0.16; Intercept: 2.12"
+        },
+        "answer": "B",
+        "reference_steps": [
+          {
+            "tool": "list_images",
+            "args": {}
+          },
+          {
+            "tool": "calc_image_stats",
+            "args": {}
+          },
+          {
+            "tool": "compute_linear_trend",
+            "args": {}
+          }
+        ]
+      },
+      "result": {
+        "predicted_answer": "B",
+        "raw_final_response": "From the provided image statistics, we can observe that the mean values of the radiance images for the location \"Leon\" over the years show a general increasing trend from 2013 to 2023. The overall mean of means is approximately 2.58, and the sums of pixel values also increase each year.\n\nFinal Answer: B",
+        "trajectory": [
+          {
+            "step": 1,
+            "tool": "list_images",
+            "args": {
+              "dir_path": "benchmark/images/question112"
+            },
+            "output": "[\"benchmark/images/question112/Leon_avg_rad_2013-01-01.tif\", \"benchmark/images/question112/Leon_avg_rad_2014-01-01.tif\", \"benchmark/images/question112/Leon_avg_rad_2015-01-01.tif\", \"benchmark/images/question112/Leon_avg_rad_2016-01-01.tif\", \"benchmark/images/question112/Leon_avg_rad_2017-01-01.tif\", \"benchmark/images/question112/Leon_avg_rad_2018-01-01.tif\", \"benchmark/images/question112/Leon_avg_rad_2019-01-01.tif\", \"benchmark/images/question112/Leon_avg_rad_2020-01-01.tif\", \"benchmark/images/question112/Leon_avg_rad_2021-01-01.tif\", \"benchmark/images/question112/Leon_avg_rad_2022-01-01.tif\", \"benchmark/images/question112/Leon_avg_rad_2023-01-01.tif\"]",
+            "ok": true,
+            "error_type": null,
+            "tool_latency": 0.0011
+          },
+          {
+            "step": 2,
+            "tool": "calc_image_stats",
+            "args": {
+              "image_paths": [
+                "benchmark/images/question112/Leon_avg_rad_2013-01-01.tif",
+                "benchmark/images/question112/Leon_avg_rad_2014-01-01.tif",
+                "benchmark/images/question112/Leon_avg_rad_2015-01-01.tif",
+                "benchmark/images/question112/Leon_avg_rad_2016-01-01.tif",
+                "benchmark/images/question112/Leon_avg_rad_2017-01-01.tif",
+                "benchmark/images/question112/Leon_avg_rad_2018-01-01.tif",
+                "benchmark/images/question112/Leon_avg_rad_2019-01-01.tif",
+                "benchmark/images/question112/Leon_avg_rad_2020-01-01.tif",
+                "benchmark/images/question112/Leon_avg_rad_2021-01-01.tif",
+                "benchmark/images/question112/Leon_avg_rad_2022-01-01.tif",
+                "benchmark/images/question112/Leon_avg_rad_2023-01-01.tif"
+              ]
+            },
+            "output": "{\"per_image\": [{\"path\": \"benchmark/images/question112/Leon_avg_rad_2013-01-01.tif\", \"mean\": 2.11807, \"std\": 7.757534, \"min\": -0.230316, \"max\": 119.140228, \"sum\": 113511.601562}, {\"path\": \"benchmark/images/question112/Leon_avg_rad_2014-01-01.tif\", \"mean\": 2.124934, \"std\": 7.581206, \"min\": -0.02583, \"max\": 110.545685, \"sum\": 113879.476562}, {\"path\": \"benchmark/images/question112/Leon_avg_rad_2015-01-01.tif\", \"mean\": 2.09151, \"std\": 6.932617, \"min\": -0.047204, \"max\": 106.142418, \"sum\": 112088.1875}, {\"path\": \"benchmark/images/question112/Leon_avg_rad_2016-01-01.tif\", \"mean\": 2.176783, \"std\": 7.858367, \"min\": -0.181572, \"max\": 116.176003, \"sum\": 116658.171875}, {\"path\": \"benchmark/images/question112/Leon_avg_rad_2017-01-01.tif\", \"mean\": 2.477887, \"std\": 8.236794, \"min\": 0.019382, \"max\": 114.702789, \"sum\": 132794.90625}, {\"path\": \"benchmark/images/question112/Leon_avg_rad_2018-01-01.tif\", \"mean\": 2.759166, \"std\": 8.71953, \"min\": 0.08, \"max\": 128.300003, \"sum\": 147869.203125}, {\"path\": \"benchmark/images/question112/Leon_avg_rad_2019-01-01.tif\", \"mean\": 2.646883, \"std\": 8.782746, \"min\": -0.07, \"max\": 116.18, \"sum\": 141851.75}, {\"path\": \"benchmark/images/question112/Leon_avg_rad_2020-01-01.tif\", \"mean\": 2.586898, \"std\": 8.827045, \"min\": -0.19, \"max\": 181.740005, \"sum\": 138637.03125}, {\"path\": \"benchmark/images/question112/Leon_avg_rad_2021-01-01.tif\", \"mean\": 2.942446, \"std\": 8.829271, \"min\": 0.1, \"max\": 99.870003, \"sum\": 157691.59375}, {\"path\": \"benchmark/images/question112/Leon_avg_rad_2022-01-01.tif\", \"mean\": 3.18142, \"std\": 9.888805, \"min\": 0.16, \"max\": 131.369995, \"sum\": 170498.640625}, {\"path\": \"benchmark/images/question112/Leon_avg_rad_2023-01-01.tif\", \"mean\": 3.286904, \"std\": 10.139068, \"min\": 0.18, \"max\": 137.899994, \"sum\": 176151.734375}], \"means_list\": [2.11807, 2.124934, 2.09151, 2.176783, 2.477887, 2.759166, 2.646883, 2.586898, 2.942446, 3.18142, 3.286904], \"sums_list\": [113511.601562, 113879.476562, 112088.1875, 116658.171875, 132794.90625, 147869.203125, 141851.75, 138637.03125, 157691.59375, 170498.640625, 176151.734375], \"overall_mean_of_means\": 2.581173}",
+            "ok": true,
+            "error_type": null,
+            "tool_latency": 0.0676
+          }
+        ],
+        "errors": [],
+        "num_tool_calls": 2,
+        "llm_latency_sec": 24.863,
+        "tool_latency_sec": 0.069
+      },
+      "evaluation": {
+        "id": "question112",
+        "modality": "Products",
+        "accuracy": 1.0,
+        "efficiency": 0.6667,
+        "tao": 0.6667,
+        "tio": 0.6667,
+        "tem": 0.6667,
+        "param_accuracy": 0.6667,
+        "error_counts": {}
+      }
+    }
+  ]
+}

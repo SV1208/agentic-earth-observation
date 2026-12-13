@@ -1,0 +1,287 @@
+{
+  "benchmark": "lite",
+  "questions_file": "C:\\Users\\Shivanshu\\Desktop\\minor_sem_7\\2. Agentic-Earth-Observation\\benchmark\\earth_bench_lite\\questions.json",
+  "model": "ollama_qwen25_7b",
+  "prompt_mode": "standard",
+  "summary": {
+    "overall": {
+      "count": 1,
+      "accuracy": 0.0,
+      "efficiency": 1.6667,
+      "tao": 0.3333,
+      "tio": 0.3333,
+      "tem": 0.0,
+      "param_accuracy": 0.0,
+      "total_time_sec": 49.512,
+      "avg_time_per_question_sec": 49.512
+    },
+    "by_modality": {
+      "Spectrum": {
+        "count": 1,
+        "accuracy": 0.0,
+        "efficiency": 1.6667,
+        "tao": 0.3333,
+        "tio": 0.3333,
+        "tem": 0.0,
+        "param_accuracy": 0.0,
+        "total_time_sec": 49.512,
+        "avg_time_per_question_sec": 49.512
+      }
+    },
+    "fine_grained_error_analysis": {
+      "total_errors": 3,
+      "counts": {
+        "unaware_of_termination": 0,
+        "tool_hallucination": 0,
+        "file_hallucination": 3,
+        "invalid_parameters": 0,
+        "system_error": 0
+      },
+      "percentages": {
+        "unaware_of_termination": 0.0,
+        "tool_hallucination": 0.0,
+        "file_hallucination": 100.0,
+        "invalid_parameters": 0.0,
+        "system_error": 0.0
+      },
+      "by_modality": {
+        "Spectrum": {
+          "unaware_of_termination": 0,
+          "tool_hallucination": 0,
+          "file_hallucination": 3,
+          "invalid_parameters": 0,
+          "system_error": 0
+        }
+      }
+    },
+    "latency_and_batch_analysis": {
+      "benchmark_wall_time_sec": 49.513,
+      "sum_question_time_sec": 49.512,
+      "avg_time_per_question_sec": 49.512,
+      "total_tool_calls": 5,
+      "total_llm_turns": 6,
+      "llm_latency_sec": 49.437,
+      "tool_latency_sec": 0.073,
+      "llm_latency_pct": 99.85,
+      "tool_latency_pct": 0.15,
+      "avg_llm_latency_per_turn_sec": 8.239,
+      "batch_optimization": {
+        "batch_calls": 0,
+        "single_calls": 2,
+        "total_items_processed": 2,
+        "llm_calls_saved_by_batching": 0,
+        "estimated_llm_latency_saved_sec": 0.0
+      }
+    },
+    "scalability_analysis": {
+      "by_total_tool_calls": {
+        "5": {
+          "questions": 1,
+          "accuracy_pct": 0.0
+        }
+      },
+      "by_unique_tool_count": {
+        "3": {
+          "questions": 1,
+          "accuracy_pct": 0.0
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "question": {
+        "id": "question2",
+        "source": "Sssunset/Earth-Bench",
+        "category": "Autonomous Planning",
+        "regime": "Autonomous Planning",
+        "modality": "Spectrum",
+        "images_dir": "benchmark/earth_bench_lite/images/question2",
+        "question": "The Chengdu Plain Agricultural Zone in Sichuan Province  is a crucial rice-producing region in southwestern China. On July 12, 2022, researchers analyzed MODIS-derived Land Surface Temperature (LST) and Enhanced Vegetation Index (EVI) data to assess drought conditions across the Chengdu Plain. Using a dryness index threshold of > 0.75 to indicate moderate water stress for rice crops, calculate the percentage of this agricultural area exceeded the critical value.",
+        "choices": {
+          "A": "12.87%",
+          "B": "22.40%",
+          "C": "28.07%",
+          "D": "36.56%"
+        },
+        "answer": "C",
+        "reference_steps": [
+          {
+            "tool": "list_images",
+            "args": {}
+          },
+          {
+            "tool": "compute_tvdi",
+            "args": {}
+          },
+          {
+            "tool": "calculate_threshold_ratio",
+            "args": {}
+          }
+        ]
+      },
+      "result": {
+        "predicted_answer": "B",
+        "raw_final_response": "Based on the analysis, there are no pixels where NDVI is above 0.75 and LST is below -0.75\u00b0C.\n\nFinal Answer: B",
+        "trajectory": [
+          {
+            "step": 1,
+            "tool": "evaluate_multi_band_conditions",
+            "args": {
+              "image_path": "benchmark/earth_bench_lite/images/question2/LST_2022-07-12.tif",
+              "band_conditions": [
+                [
+                  0,
+                  305,
+                  "above"
+                ],
+                [
+                  1,
+                  -0.75,
+                  "below"
+                ]
+              ],
+              "output_metric": "percentage"
+            },
+            "output": "FileNotFoundError: Input path not found: benchmark/earth_bench_lite/images/question2/LST_2022-07-12.tif",
+            "ok": false,
+            "error_type": "file_hallucination",
+            "tool_latency": 0.0003,
+            "llm_turn_latency": 10.968,
+            "items_processed": 0
+          },
+          {
+            "step": 2,
+            "tool": "calc_image_stats",
+            "args": {
+              "image_paths": [
+                "benchmark/earth_bench_lite/images/question2/*"
+              ]
+            },
+            "output": "FileNotFoundError: Input path not found: benchmark/earth_bench_lite/images/question2/*",
+            "ok": false,
+            "error_type": "file_hallucination",
+            "tool_latency": 0.0003,
+            "llm_turn_latency": 4.907,
+            "items_processed": 0
+          },
+          {
+            "step": 3,
+            "tool": "list_images",
+            "args": {
+              "dir_path": "benchmark/earth_bench_lite/images/question2"
+            },
+            "output": "[\"benchmark/earth_bench_lite/images/question2/Sichuan_2021-07-12_LST.tif\", \"benchmark/earth_bench_lite/images/question2/Sichuan_2021-07-12_NDVI.tif\"]",
+            "ok": true,
+            "error_type": null,
+            "tool_latency": 0.0008,
+            "llm_turn_latency": 6.245,
+            "items_processed": 1
+          },
+          {
+            "step": 4,
+            "tool": "evaluate_multi_band_conditions",
+            "args": {
+              "band_conditions": [
+                [
+                  1,
+                  0.75,
+                  "above"
+                ],
+                [
+                  0,
+                  -0.75,
+                  "below"
+                ]
+              ],
+              "image_path": "benchmark/earth_bench_lite/images/question2/Sichuan_2021-07-12.tif",
+              "output_metric": "percentage"
+            },
+            "output": "FileNotFoundError: Input path not found: benchmark/earth_bench_lite/images/question2/Sichuan_2021-07-12.tif",
+            "ok": false,
+            "error_type": "file_hallucination",
+            "tool_latency": 0.0009,
+            "llm_turn_latency": 10.816,
+            "items_processed": 0
+          },
+          {
+            "step": 5,
+            "tool": "evaluate_multi_band_conditions",
+            "args": {
+              "image_path": "Sichuan_2021-07-12_NDVI.tif",
+              "band_conditions": [
+                [
+                  0,
+                  0.75,
+                  "above"
+                ],
+                [
+                  0,
+                  -0.75,
+                  "below"
+                ]
+              ],
+              "output_metric": "percentage"
+            },
+            "output": "{\"count\": 0, \"percentage\": 0.0, \"requested\": \"percentage\"}",
+            "ok": true,
+            "error_type": null,
+            "tool_latency": 0.0706,
+            "llm_turn_latency": 10.285,
+            "items_processed": 1
+          }
+        ],
+        "errors": [
+          {
+            "step": 1,
+            "tool": "evaluate_multi_band_conditions",
+            "error_type": "file_hallucination"
+          },
+          {
+            "step": 2,
+            "tool": "calc_image_stats",
+            "error_type": "file_hallucination"
+          },
+          {
+            "step": 4,
+            "tool": "evaluate_multi_band_conditions",
+            "error_type": "file_hallucination"
+          }
+        ],
+        "num_tool_calls": 5,
+        "unique_tool_count": 3,
+        "llm_turns": 6,
+        "total_time_sec": 49.512,
+        "llm_latency_sec": 49.437,
+        "tool_latency_sec": 0.073,
+        "batch_calls": 0,
+        "single_calls": 2,
+        "total_items_processed": 2,
+        "calls_saved_by_batching": 0
+      },
+      "evaluation": {
+        "id": "question2",
+        "modality": "Spectrum",
+        "accuracy": 0.0,
+        "num_tool_calls": 5,
+        "unique_tool_count": 3,
+        "llm_turns": 6,
+        "time_taken_sec": 49.512,
+        "llm_latency_sec": 49.437,
+        "tool_latency_sec": 0.073,
+        "batch_calls": 0,
+        "single_calls": 2,
+        "total_items_processed": 2,
+        "calls_saved_by_batching": 0,
+        "error_counts": {
+          "file_hallucination": 3
+        },
+        "efficiency": 1.6667,
+        "tao": 0.3333,
+        "tio": 0.3333,
+        "tem": 0.0,
+        "param_accuracy": 0.0
+      }
+    }
+  ]
+}

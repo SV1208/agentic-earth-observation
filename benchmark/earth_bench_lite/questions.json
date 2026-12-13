@@ -1,0 +1,2260 @@
+[
+  {
+    "id": "question2",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Spectrum",
+    "images_dir": "benchmark/earth_bench_lite/images/question2",
+    "question": "The Chengdu Plain Agricultural Zone in Sichuan Province  is a crucial rice-producing region in southwestern China. On July 12, 2022, researchers analyzed MODIS-derived Land Surface Temperature (LST) and Enhanced Vegetation Index (EVI) data to assess drought conditions across the Chengdu Plain. Using a dryness index threshold of > 0.75 to indicate moderate water stress for rice crops, calculate the percentage of this agricultural area exceeded the critical value.",
+    "choices": {
+      "A": "12.87%",
+      "B": "22.40%",
+      "C": "28.07%",
+      "D": "36.56%"
+    },
+    "answer": "C",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "compute_tvdi",
+        "args": {}
+      },
+      {
+        "tool": "calculate_threshold_ratio",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question8",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Spectrum",
+    "images_dir": "benchmark/earth_bench_lite/images/question8",
+    "question": "Based on brightness temperature and reflectance data from Landsat 8 Band 10, Band 4, and Band 5 on August 11, 2021, in the Okavango Delta ,  calculate the proportion of the area had surface temperature below 300 K.",
+    "choices": {
+      "A": "28.62%",
+      "B": "40.32%",
+      "C": "53.76%",
+      "D": "66.59%"
+    },
+    "answer": "B",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "estimate_lst_single_channel",
+        "args": {}
+      },
+      {
+        "tool": "calculate_threshold_ratio",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question11",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Spectrum",
+    "images_dir": "benchmark/earth_bench_lite/images/question11",
+    "question": "Based on thermal Band 31 and Band 32 data over Tokyo metropolitan area  on August 10, 2022, calculate the proportion of the area with land surface temperature exceeding 310 K.",
+    "choices": {
+      "A": "14.36%",
+      "B": "27.63%",
+      "C": "49.74%",
+      "D": "62.47%"
+    },
+    "answer": "C",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "estimate_lst_split_window",
+        "args": {}
+      },
+      {
+        "tool": "calculate_threshold_ratio",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question22",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Spectrum",
+    "images_dir": "benchmark/earth_bench_lite/images/question22",
+    "question": "Using TES-derived land surface temperature and emissivity from ASTER Bands 10–14 on June 15, 2022, over the Los Angeles metropolitan area, identify and count pixels where LST exceeds 310 K and emissivity variation (Δε) exceeds 0.08, representing thermal hotspots linked to intense urban heating.",
+    "choices": {
+      "A": "528",
+      "B": "931",
+      "C": "1567",
+      "D": "2148"
+    },
+    "answer": "B",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "estimate_lst_tes",
+        "args": {}
+      },
+      {
+        "tool": "evaluate_multi_band_conditions",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question25",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Spectrum",
+    "images_dir": "benchmark/earth_bench_lite/images/question25",
+    "question": "Apply the TES algorithm to ASTER thermal data from June 15, 2022, to estimate LST and emissivity across the Los Angeles metro area. Identify pixels with LST > 300 K and compute the mean emissivity variation (Δε) within those high-temperature zones.",
+    "choices": {
+      "A": "0.0055",
+      "B": "0.0174",
+      "C": "0.0298",
+      "D": "0.0422"
+    },
+    "answer": "B",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "estimate_lst_tes",
+        "args": {}
+      },
+      {
+        "tool": "calc_masked_mean",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question27",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Spectrum",
+    "images_dir": "benchmark/earth_bench_lite/images/question27",
+    "question": "On December 23, 2022, using TTM-derived LST from ASTER Bands 10-12 (10:30 AM local time), compare: calculate the mean LST difference (ΔLST) between these two vertically aligned regions, considering their partial overlap in longitude (74.4-75.1°E).",
+    "choices": {
+      "A": "0.53 K",
+      "B": "1.04 K",
+      "C": "1.57 K",
+      "D": "2.03 K"
+    },
+    "answer": "A",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "estimate_lst_ttm",
+        "args": {}
+      },
+      {
+        "tool": "estimate_lst_ttm",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question30",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Spectrum",
+    "images_dir": "benchmark/earth_bench_lite/images/question30",
+    "question": "Based on TTM-derived land surface temperature from ASTER Bands 10-12 on August 1, 2020, over the specified Mediterranean coastal area near Barcelona, calculate the max daytime LST recorded in urban areas within this region.",
+    "choices": {
+      "A": "302.57 K",
+      "B": "305.84 K",
+      "C": "308.25 K",
+      "D": "311.60 K"
+    },
+    "answer": "D",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "estimate_lst_ttm",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question35",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Spectrum",
+    "images_dir": "benchmark/earth_bench_lite/images/question35",
+    "question": "Based on thermal Band 31 and 32 data from the central urban area of July 15, 2022, apply the split-window algorithm to compute LST. Define high-temperature zones as LST > 310 K. Calculate the change in the percentage of high-temperature area.",
+    "choices": {
+      "A": "13.23%",
+      "B": "5.29%",
+      "C": "33.43%",
+      "D": "20.77%"
+    },
+    "answer": "A",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "estimate_lst_split_window",
+        "args": {}
+      },
+      {
+        "tool": "calculate_threshold_ratio",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question47",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Spectrum",
+    "images_dir": "benchmark/earth_bench_lite/images/question47",
+    "question": "Using MODIS LST and EVI data over the Chengdu Plain on July 12, 2022, calculate TVDI and determine the mean TVDI value in areas where the LST exceeds 300 K.",
+    "choices": {
+      "A": "0.5932",
+      "B": "0.6848",
+      "C": "0.7156",
+      "D": "0.8024"
+    },
+    "answer": "B",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "compute_tvdi",
+        "args": {}
+      },
+      {
+        "tool": "calc_masked_mean",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question50",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Spectrum",
+    "images_dir": "benchmark/earth_bench_lite/images/question50",
+    "question": "Using NDVI and LST data from June and August 2021 in the Central Valley, calculate the daily TVDI images, determine the daily proportions of pixels with TVDI > 0.7, compute the monthly average proportions for June and August, and analyze the temporal change of these proportions during the two months.",
+    "choices": {
+      "A": "8.11%",
+      "B": "12.45%",
+      "C": "6.23%",
+      "D": "15.78%"
+    },
+    "answer": "A",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "compute_tvdi",
+        "args": {}
+      },
+      {
+        "tool": "calculate_threshold_ratio",
+        "args": {}
+      },
+      {
+        "tool": "calculate_threshold_ratio",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question55",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Spectrum",
+    "images_dir": "benchmark/earth_bench_lite/images/question55",
+    "question": "Using Landsat 8 Band 10, Band 4, and Band 5 data for the Black Forest region on July 29, 2021, calculate the maximum land surface temperature (LST) in forested areas (NDVI > 0.7) and in non-vegetated areas (NDVI < 0.2), then compute the difference between these maxima.",
+    "choices": {
+      "A": "2.12 K",
+      "B": "3.83 K",
+      "C": "5.01 K",
+      "D": "6.24 K"
+    },
+    "answer": "B",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "estimate_lst_single_channel",
+        "args": {}
+      },
+      {
+        "tool": "calc_lst_by_ndvi",
+        "args": {}
+      },
+      {
+        "tool": "calc_lst_by_ndvi",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question60",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Spectrum",
+    "images_dir": "benchmark/earth_bench_lite/images/question60",
+    "question": "Using thermal Band 31 and Band 32 data over the Sahara Desert from June to September 2018, calculate daily LST using the split-window method and compute the average LST across all days to assess regional heat levels during the summer period.",
+    "choices": {
+      "A": "310.12 K",
+      "B": "314.56 K",
+      "C": "312.02 K",
+      "D": "316.88 K"
+    },
+    "answer": "C",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "estimate_lst_split_window",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question62",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Spectrum",
+    "images_dir": "benchmark/earth_bench_lite/images/question62",
+    "question": "Using MODIS surface reflectance from bands b02, b05, b17, b18, and b19, estimate atmospheric absorption levels over Hangzhou urban area on August 10, 2021. Calculate the percentage of the area where absorption is less than 85% of the urban mean, suggesting possible dry air pockets.",
+    "choices": {
+      "A": "12.47%",
+      "B": "23.25%",
+      "C": "41.89%",
+      "D": "67.03%"
+    },
+    "answer": "B",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "compute_pwv_band_ratio",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calculate_threshold_ratio",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question67",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Spectrum",
+    "images_dir": "benchmark/earth_bench_lite/images/question67",
+    "question": "On June 15, 2022, over the Los Angeles metropolitan area, use TES-derived LST and surface emissivity from ASTER Bands 10–14 to construct a pixel-wise thermal response index (LST/ε). Then calculate the regional average of this index to assess the typical heat retention characteristics of surface materials in the area.",
+    "choices": {
+      "A": "338.15",
+      "B": "349.27",
+      "C": "351,86",
+      "D": "355.82"
+    },
+    "answer": "B",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "estimate_lst_tes",
+        "args": {}
+      },
+      {
+        "tool": "image_division_mean",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question71",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Spectrum",
+    "images_dir": "benchmark/earth_bench_lite/images/question71",
+    "question": "Using ASTER Bands 10–12 data from December 23, 2022, apply the Three-Temperature Method (TTM) to retrieve pixel-wise LST over the specified region. Then calculate the 70th percentile temperature of all LST values in that region.",
+    "choices": {
+      "A": "275.15 K",
+      "B": "277.90 K",
+      "C": "279.34 K",
+      "D": "281.79 K"
+    },
+    "answer": "B",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "estimate_lst_ttm",
+        "args": {}
+      },
+      {
+        "tool": "get_image_percentile",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question73",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Spectrum",
+    "images_dir": "benchmark/earth_bench_lite/images/question73",
+    "question": "On June 28, 2020, use LST derived from the Three-Temperature Method (TTM) based on ASTER Bands 10–12 to estimate the land surface temperature across the Paris metropolitan area (defined by the input polygon), and calculate the maximum LST within the region.",
+    "choices": {
+      "A": "307.70 K",
+      "B": "308.70 K",
+      "C": "309.70 K",
+      "D": "310.70 K"
+    },
+    "answer": "A",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "estimate_lst_ttm",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question76",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Spectrum",
+    "images_dir": "benchmark/earth_bench_lite/images/question76",
+    "question": "Calculate the land surface temperature (LST) over the Taklamakan Desert near Hotan on February 23, 2020 using the split-window algorithm with Thermal Bands 31 and 32 and their emissivity values. Calculate the average LST, then determine the proportion of pixels exceeding 115% of this average.",
+    "choices": {
+      "A": "9.39%",
+      "B": "13.09%",
+      "C": "18.64%",
+      "D": "23.67%"
+    },
+    "answer": "B",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "estimate_lst_split_window",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calculate_threshold_ratio",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question86",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Spectrum",
+    "images_dir": "benchmark/earth_bench_lite/images/question86",
+    "question": "Calculate the difference in average Apparent Thermal Inertia (ATI) between July 5 and July 10, 2020, over the Mediterranean island of Cyprus. Estimate the change based on ATI values.",
+    "choices": {
+      "A": "1.65",
+      "B": "2.97",
+      "C": "3.13",
+      "D": "4.44"
+    },
+    "answer": "B",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "compute_ati",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "compute_ati",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question92",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Spectrum",
+    "images_dir": "benchmark/earth_bench_lite/images/question92",
+    "question": "Compute the average TVDI over the Central Valley of California during the summer months (June to August) of 2021 using NDVI and LST data.",
+    "choices": {
+      "A": "0.3498",
+      "B": "0.5195",
+      "C": "0.6281",
+      "D": "0.7578"
+    },
+    "answer": "C",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "compute_tvdi",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question100",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Spectrum",
+    "images_dir": "benchmark/earth_bench_lite/images/question100",
+    "question": "Using Landsat 8 Band 10 and reflectance bands (Red and NIR) for October 22, 2021, estimate LST with the NDVI-based single-channel method. Then calculate the proportion of pixels meeting both conditions: LST > 290 K and NDVI > 0.6.",
+    "choices": {
+      "A": "1.35%",
+      "B": "3.25%",
+      "C": "4.15%",
+      "D": "5.25%"
+    },
+    "answer": "B",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "estimate_lst_single_channel",
+        "args": {}
+      },
+      {
+        "tool": "evaluate_multi_band_conditions",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question102",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Products",
+    "images_dir": "benchmark/earth_bench_lite/images/question102",
+    "question": "Based on January nighttime light intensity of Mumbai (from 2013 to 2024), compute the mean nighttime-light intensity of each year and estimate the trend via a linear regression of these mean values.",
+    "choices": {
+      "A": "Slope: 0.18, Intercept: 11.20",
+      "B": "Slope: 0.25, Intercept: 10.90",
+      "C": "Slope: 0.29, Intercept: 10.80",
+      "D": "Slope: 0.32, Intercept: 10.65"
+    },
+    "answer": "C",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "compute_linear_trend",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question103",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Products",
+    "images_dir": "benchmark/earth_bench_lite/images/question103",
+    "question": "Based on the nighttime light intensity data of Paris and Venice from September 2015 to December 2015, calculate the average unit area light intensity of Paris and Venice during this period, and give the difference between the two.",
+    "choices": {
+      "A": "42.17",
+      "B": "44.89",
+      "C": "46.08",
+      "D": "47.35"
+    },
+    "answer": "C",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question104",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Products",
+    "images_dir": "benchmark/earth_bench_lite/images/question104",
+    "question": "Using nighttime light-intensity data for Seoul from the first half of 2013 and the first half of 2019, calculate the mean light-intensity for each period and compare the difference between the two periods.",
+    "choices": {
+      "A": "1.24",
+      "B": "1.76",
+      "C": "2.00",
+      "D": "2.38"
+    },
+    "answer": "C",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question107",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Products",
+    "images_dir": "benchmark/earth_bench_lite/images/question107",
+    "question": "Using NDVI data for Coral Gables (Q1 vs. Q3 2021), calculate the difference between quarterly mean NDVI values.",
+    "choices": {
+      "A": "0.028",
+      "B": "0.031",
+      "C": "0.034",
+      "D": "0.037"
+    },
+    "answer": "C",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question112",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Products",
+    "images_dir": "benchmark/earth_bench_lite/images/question112",
+    "question": "Analyze the nighttime light intensity trend in Leon (2013-2024) using linear regression.",
+    "choices": {
+      "A": "Slope: 0.10; Intercept: 1.85",
+      "B": "Slope: 0.12; Intercept: 1.96",
+      "C": "Slope: 0.14; Intercept: 2.05",
+      "D": "Slope: 0.16; Intercept: 2.12"
+    },
+    "answer": "B",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "compute_linear_trend",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question114",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Products",
+    "images_dir": "benchmark/earth_bench_lite/images/question114",
+    "question": "Compare the nighttime light intensity between Mtwara and Santiago de Chile from January to March 2015, and calculate their average intensity difference.",
+    "choices": {
+      "A": "4.87",
+      "B": "5.02",
+      "C": "5.21",
+      "D": "5.36"
+    },
+    "answer": "C",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question115",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Products",
+    "images_dir": "benchmark/earth_bench_lite/images/question115",
+    "question": "Compare the nighttime light intensity between Juba and Burns from August to September 2017, and calculate their average intensity difference.",
+    "choices": {
+      "A": "0.025",
+      "B": "0.038",
+      "C": "0.042",
+      "D": "0.051"
+    },
+    "answer": "B",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question116",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Products",
+    "images_dir": "benchmark/earth_bench_lite/images/question116",
+    "question": "Compare Hibbing's nighttime light intensity between 2013 and 2018 (January-April) to assess development changes.",
+    "choices": {
+      "A": "0.028",
+      "B": "0.033",
+      "C": "0.039",
+      "D": "0.045"
+    },
+    "answer": "B",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question117",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Products",
+    "images_dir": "benchmark/earth_bench_lite/images/question117",
+    "question": "Analyze Whitehorse's nighttime light intensity changes between 2014 and 2019 (October-December periods).",
+    "choices": {
+      "A": "0.21",
+      "B": "0.25",
+      "C": "0.29",
+      "D": "0.33"
+    },
+    "answer": "B",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question121",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Products",
+    "images_dir": "benchmark/earth_bench_lite/images/question121",
+    "question": "Convert Landsat 9 Band 10 thermal data to surface temperature for Singapore (2023-11-22).",
+    "choices": {
+      "A": "25.78 °C",
+      "B": "26.25 °C",
+      "C": "26.83 °C",
+      "D": "27.41 °C"
+    },
+    "answer": "B",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question129",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Products",
+    "images_dir": "benchmark/earth_bench_lite/images/question129",
+    "question": "Compute the NDSI index for the Tibetan Plateau using MODIS data (July 1, 2021).",
+    "choices": {
+      "A": "-0.198",
+      "B": "-0.203",
+      "C": "-0.209",
+      "D": "-0.215"
+    },
+    "answer": "B",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "calculate_ndsi",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question137",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Products",
+    "images_dir": "benchmark/earth_bench_lite/images/question137",
+    "question": "Convert Landsat B10 thermal data to surface temperature for Lake Ontario (2022-12-16).",
+    "choices": {
+      "A": "-15.642 °C",
+      "B": "-14.209 °C",
+      "C": "-16.287 °C",
+      "D": "-17.503 °C"
+    },
+    "answer": "C",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question138",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Products",
+    "images_dir": "benchmark/earth_bench_lite/images/question138",
+    "question": "Determine London's average surface temperature (Jan-Mar 2023) from Landsat B10 thermal data.",
+    "choices": {
+      "A": "-12.85 °C",
+      "B": "-13.71 °C",
+      "C": "-14.32 °C",
+      "D": "-11.93 °C"
+    },
+    "answer": "B",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question139",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Products",
+    "images_dir": "benchmark/earth_bench_lite/images/question139",
+    "question": "Determine Reykjavik's coldest day (Feb-Apr 2024) from Landsat B10 thermal observations.",
+    "choices": {
+      "A": "Date: 2024-03-15 | Temperature: -35.12 °C",
+      "B": "Date: 2024-02-26 | Temperature: -38.24 °C",
+      "C": "Date: 2024-04-03 | Temperature: -33.07 °C",
+      "D": "Date: 2024-02-18 | Temperature: -36.89 °C"
+    },
+    "answer": "B",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "find_extremum_with_index",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question144",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Products",
+    "images_dir": "benchmark/earth_bench_lite/images/question144",
+    "question": "Based on the rainfall data of Cairns and Cooktown from January 31 to February 4, 2025, calculate the average unit area rainfall of Cairns and Cooktown during this period, and give the difference between the two.",
+    "choices": {
+      "A": "22.03 mm",
+      "B": "28.14 mm",
+      "C": "32.03 mm",
+      "D": "41.99 mm"
+    },
+    "answer": "C",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question146",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Products",
+    "images_dir": "benchmark/earth_bench_lite/images/question146",
+    "question": "Based on the nighttime light intensity of Bhutan between June and August 2024. Determine which month has lower unit area light intensity, and calculate the difference between the two.",
+    "choices": {
+      "A": "The average unit area light intensity in June is 0.32, in August is 0.41; June is lower, with a difference of 0.09.",
+      "B": "The average unit area light intensity in June is 0.32, in August is 0.41; August is lower, with a difference of 0.09.",
+      "C": "The average unit area light intensity in June is 0.41, in August is 0.32; June is lower, with a difference of 0.09.",
+      "D": "The average unit area light intensity in June is 0.32, in August is 0.41; June is lower, with a difference of 0.05.",
+      "E": "The average unit area light intensity in June is 0.32, in August is 0.41; June is lower, with a difference of 0.12.",
+      "F": "The average unit area light intensity in June is 0.41, in August is 0.32; August is lower, with a difference of 0.09."
+    },
+    "answer": "A",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question155",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Products",
+    "images_dir": "benchmark/earth_bench_lite/images/question155",
+    "question": "Define areas with more than a 30% increase in turbidity as severely polluted, calculate the proportion of such areas relative to the entire lake for each date, and identify the day with the highest proportion of severe pollution.",
+    "choices": {
+      "A": "The average turbidity on May 1, 2022 is 0.578289, and on August 14, 2022 is 0.329333; the highest proportion of severely polluted areas occurs on May 1, 2022, at 0.149.",
+      "B": "The average turbidity on May 31, 2022 is 0.221508, and on August 29, 2022 is 0.307096; the highest proportion of severely polluted areas occurs on August 29, 2022, at 0.0009.",
+      "C": "The average turbidity on May 1, 2022 is 0.578289, and on August 14, 2022 is 0.329333; the highest proportion of severely polluted areas occurs on July 30, 2022, at 0.0000.",
+      "D": "The average turbidity on June 30, 2022 is 0.244005, and on July 30, 2022 is 0.289613; the highest proportion of severely polluted areas occurs on May 1, 2022, at 0.149.",
+      "E": "The average turbidity on May 16, 2022 is 0.293241, and on July 15, 2022 is 0.303038; the highest proportion of severely polluted areas occurs on June 15, 2022, at 0.0001."
+    },
+    "answer": "A",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calculate_threshold_ratio",
+        "args": {}
+      },
+      {
+        "tool": "find_extremum_with_index",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question186",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Products",
+    "images_dir": "benchmark/earth_bench_lite/images/question186",
+    "question": "Based on the built_volume_total data of Shanghai from 1980 to 2025, calculate the total change in building volume for Shanghai between 1985 and 2020 and compute the percentage change.",
+    "choices": {
+      "A": "The total change is 10,392.58 and the percentage change is 179.96%",
+      "B": "The total change is 5,777.68 and the percentage change is 100.34%",
+      "C": "The total change is 16,170.27 and the percentage change is 279.96%",
+      "D": "The total change is 8,392.58 and the percentage change is 159.96%",
+      "E": "The total change is 13,459.37 and the percentage change is 233.00%"
+    },
+    "answer": "A",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question187",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Products",
+    "images_dir": "benchmark/earth_bench_lite/images/question187",
+    "question": "Based on the built_volume_total and built_volume_nres data of Shanghai from 1980 to 2025, calculate the linear trend of the overall change in residential volume in Shanghai from 1985 to 2020",
+    "choices": {
+      "A": "267.13 units/year, showing a strong increasing trend",
+      "B": "134.57 units/year, showing a weak increasing trend",
+      "C": "8561.10 units/year, showing a strong increasing trend",
+      "D": "107.95 units/year, showing a slight decreasing trend",
+      "E": "5702.72 units/year, showing a rapid increasing trend"
+    },
+    "answer": "A",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "subtract_images",
+        "args": {}
+      },
+      {
+        "tool": "subtract_images",
+        "args": {}
+      },
+      {
+        "tool": "subtract_images",
+        "args": {}
+      },
+      {
+        "tool": "subtract_images",
+        "args": {}
+      },
+      {
+        "tool": "subtract_images",
+        "args": {}
+      },
+      {
+        "tool": "subtract_images",
+        "args": {}
+      },
+      {
+        "tool": "subtract_images",
+        "args": {}
+      },
+      {
+        "tool": "subtract_images",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "compute_linear_trend",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question188",
+    "source": "Sssunset/Earth-Bench",
+    "category": "Autonomous Planning",
+    "regime": "Autonomous Planning",
+    "modality": "Products",
+    "images_dir": "benchmark/earth_bench_lite/images/question188",
+    "question": "Based on the built_volume_total and built_volume_nres data of Shanghai from 1980 to 2025, calculate the ratio of built_volume_nres to built_volume_total, and analyze the linear trend of the ratio",
+    "choices": {
+      "A": "The ratio shows a steady increasing trend, with a slope of about 0.0013 per year",
+      "B": "The ratio shows a steady decreasing trend, with a slope of about -0.0013 per year",
+      "C": "The ratio remains nearly unchanged over this period, with a slope close to 0",
+      "D": "The ratio shows a weak increasing trend, with a slope of about 0.0001 per year",
+      "E": "The ratio shows a decreasing trend, with a slope of about -0.0008 per year"
+    },
+    "answer": "A",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      },
+      {
+        "tool": "compute_linear_trend",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question189",
+    "source": "Sssunset/Earth-Bench",
+    "category": "autonomous planning",
+    "regime": "autonomous planning",
+    "modality": "RGB",
+    "images_dir": "benchmark/earth_bench_lite/images/question189",
+    "question": "Based on the following images, every image belongs to {Airport, BareLand, BaseballField, Beach, Bridge, Center, Church, Commercial, DenseResidential, Desert, Farmland, Forest, Industrial, Meadow, MediumResidential, Mountain, Park, Parking, Playground, Pond, Port, RailwayStation, Resort, River, School, SparseResidential, Square, Stadium, StorageTanks, Viaduct}, determine the number of images captured in industrial areas.",
+    "choices": {
+      "A": "3",
+      "B": "2",
+      "C": "6",
+      "D": "5"
+    },
+    "answer": "A",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question192",
+    "source": "Sssunset/Earth-Bench",
+    "category": "autonomous planning",
+    "regime": "autonomous planning",
+    "modality": "RGB",
+    "images_dir": "benchmark/earth_bench_lite/images/question192",
+    "question": "Based on the following images, every image belongs to {Airport, BareLand, BaseballField, Beach, Bridge, Center, Church, Commercial, DenseResidential, Desert, Farmland, Forest, Industrial, Meadow, MediumResidential, Mountain, Park, Parking, Playground, Pond, Port, RailwayStation, Resort, River, School, SparseResidential, Square, Stadium, StorageTanks, Viaduct}, determine the number of images captured in bridge areas.",
+    "choices": {
+      "A": "3",
+      "B": "6",
+      "C": "2",
+      "D": "9"
+    },
+    "answer": "A",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question195",
+    "source": "Sssunset/Earth-Bench",
+    "category": "autonomous planning",
+    "regime": "autonomous planning",
+    "modality": "RGB",
+    "images_dir": "benchmark/earth_bench_lite/images/question195",
+    "question": "Based on the following images, every image belongs to {Airport, BareLand, BaseballField, Beach, Bridge, Center, Church, Commercial, DenseResidential, Desert, Farmland, Forest, Industrial, Meadow, MediumResidential, Mountain, Park, Parking, Playground, Pond, Port, RailwayStation, Resort, River, School, SparseResidential, Square, Stadium, StorageTanks, Viaduct}, determine the number of images captured in farmland areas.",
+    "choices": {
+      "A": "2",
+      "B": "6",
+      "C": "3",
+      "D": "10"
+    },
+    "answer": "C",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question198",
+    "source": "Sssunset/Earth-Bench",
+    "category": "autonomous planning",
+    "regime": "autonomous planning",
+    "modality": "RGB",
+    "images_dir": "benchmark/earth_bench_lite/images/question198",
+    "question": "Based on the following images, every image belongs to {Airport, BareLand, BaseballField, Beach, Bridge, Center, Church, Commercial, DenseResidential, Desert, Farmland, Forest, Industrial, Meadow, MediumResidential, Mountain, Park, Parking, Playground, Pond, Port, RailwayStation, Resort, River, School, SparseResidential, Square, Stadium, StorageTanks, Viaduct}, determine the number of images captured in port areas.",
+    "choices": {
+      "A": "9",
+      "B": "11",
+      "C": "3",
+      "D": "4"
+    },
+    "answer": "C",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question201",
+    "source": "Sssunset/Earth-Bench",
+    "category": "autonomous planning",
+    "regime": "autonomous planning",
+    "modality": "RGB",
+    "images_dir": "benchmark/earth_bench_lite/images/question201",
+    "question": "Based on the following images, every image belongs to {Airport, BareLand, BaseballField, Beach, Bridge, Center, Church, Commercial, DenseResidential, Desert, Farmland, Forest, Industrial, Meadow, MediumResidential, Mountain, Park, Parking, Playground, Pond, Port, RailwayStation, Resort, River, School, SparseResidential, Square, Stadium, StorageTanks, Viaduct}, determine the number of images captured in commercial areas.",
+    "choices": {
+      "A": "3",
+      "B": "12",
+      "C": "4",
+      "D": "10"
+    },
+    "answer": "A",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question205",
+    "source": "Sssunset/Earth-Bench",
+    "category": "autonomous planning",
+    "regime": "autonomous planning",
+    "modality": "RGB",
+    "images_dir": "benchmark/earth_bench_lite/images/question205",
+    "question": "Energy analysts are reviewing satellite images to evaluate industrial storage activity. Rank the images based on how many storage tanks are present in each.",
+    "choices": {
+      "A": "B > A = C",
+      "B": "A = C > B",
+      "C": "A > C > B",
+      "D": "A = B > C"
+    },
+    "answer": "A",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question208",
+    "source": "Sssunset/Earth-Bench",
+    "category": "autonomous planning",
+    "regime": "autonomous planning",
+    "modality": "RGB",
+    "images_dir": "benchmark/earth_bench_lite/images/question208",
+    "question": "Based on the following images, your job is to count the number of airplanes detected in each satellite image. Sort the images based on the number of airplanes they contain.",
+    "choices": {
+      "A": "A > B > C",
+      "B": "B > A > C",
+      "C": "C > B > A",
+      "D": "C > A > B"
+    },
+    "answer": "D",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question211",
+    "source": "Sssunset/Earth-Bench",
+    "category": "autonomous planning",
+    "regime": "autonomous planning",
+    "modality": "RGB",
+    "images_dir": "benchmark/earth_bench_lite/images/question211",
+    "question": "To help city planners visualize the proportion of urban space dedicated to baseball fields, convert the estimated total area of all detected baseball diamonds (calculated using bounding boxes, gsd = 0.26 px / m) into an equivalent number of standard basketball courts (each 420 m²).",
+    "choices": {
+      "A": "7",
+      "B": "10",
+      "C": "13",
+      "D": "15"
+    },
+    "answer": "B",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "calculate_bbox_area",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question214",
+    "source": "Sssunset/Earth-Bench",
+    "category": "autonomous planning",
+    "regime": "autonomous planning",
+    "modality": "RGB",
+    "images_dir": "benchmark/earth_bench_lite/images/question214",
+    "question": "To compare recreational land use across different city zones, identify all tennis courts in three aerial images (A, B, and C), each with a different ground resolution. Rank all detected courts by built-up area (estimated by bounding boxes, GSD: A = 0.12 m/px, B = 0.14 m/px, C = 0.11 m/px).",
+    "choices": {
+      "A": "B > A > C",
+      "B": "C > A > B",
+      "C": "C > B > A",
+      "D": "A > C > B"
+    },
+    "answer": "A",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "calculate_area",
+        "args": {}
+      },
+      {
+        "tool": "calculate_area",
+        "args": {}
+      },
+      {
+        "tool": "calculate_area",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question217",
+    "source": "Sssunset/Earth-Bench",
+    "category": "autonomous planning",
+    "regime": "autonomous planning",
+    "modality": "RGB",
+    "images_dir": "benchmark/earth_bench_lite/images/question217",
+    "question": "What is the total building area in the image (in pixels)?",
+    "choices": {
+      "A": "About 30000 m^2",
+      "B": "About 60000 m^2",
+      "C": "About 90000 m^2",
+      "D": "About 120000 m^2"
+    },
+    "answer": "B",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "calculate_area",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question220",
+    "source": "Sssunset/Earth-Bench",
+    "category": "autonomous planning",
+    "regime": "autonomous planning",
+    "modality": "RGB",
+    "images_dir": "benchmark/earth_bench_lite/images/question220",
+    "question": "How much has the building area decreased, in pixels, between successive time points within the same region?",
+    "choices": {
+      "A": "About 3000 pixels",
+      "B": "About 5000 pixels",
+      "C": "About 8000 pixels",
+      "D": "Greater than 10000 pixels"
+    },
+    "answer": "D",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "calculate_area",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question223",
+    "source": "Sssunset/Earth-Bench",
+    "category": "autonomous planning",
+    "regime": "autonomous planning",
+    "modality": "RGB",
+    "images_dir": "benchmark/earth_bench_lite/images/question223",
+    "question": "Following a natural disaster, authorities are comparing the impact on Region A and Region B. Based on satellite images taken before and after the event, determine which region experienced more severe building damage.",
+    "choices": {
+      "A": "Area A is more severely affected, since the changed building area is approximately 29,000 pixels, which is larger than the approximately 5,000 pixels observed in Area B.",
+      "B": "Area A is more severely affected, since the changed building area is approximately 29,000 pixels, which is larger than the approximately 10,000 pixels observed in Area B.",
+      "C": "Area B is more severely affected, since the changed building area is approximately 29,000 pixels, which is larger than the approximately 5,000 pixels observed in Area A.",
+      "D": "Area B is more severely affected, since the changed building area is approximately 29,000 pixels, which is larger than the approximately 10,000 pixels observed in Area A."
+    },
+    "answer": "C",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "calculate_area",
+        "args": {}
+      },
+      {
+        "tool": "calculate_area",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question226",
+    "source": "Sssunset/Earth-Bench",
+    "category": "autonomous planning",
+    "regime": "autonomous planning",
+    "modality": "RGB",
+    "images_dir": "benchmark/earth_bench_lite/images/question226",
+    "question": "Urban planners are reviewing a satellite image of new athletic infrastructure. Calculate the centroid coordinates of the football field located on the westernmost side.",
+    "choices": {
+      "A": "About (60, 350)",
+      "B": "About (350, 60)",
+      "C": "About (600, 300)",
+      "D": "About (400, 500)"
+    },
+    "answer": "C",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "bboxes_to_centroids",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question229",
+    "source": "Sssunset/Earth-Bench",
+    "category": "autonomous planning",
+    "regime": "autonomous planning",
+    "modality": "RGB",
+    "images_dir": "benchmark/earth_bench_lite/images/question229",
+    "question": "Based on the following images, calculate the centroid coordinates of the largest ground track field on the westernmost side",
+    "choices": {
+      "A": "About (215, 745)",
+      "B": "About (745, 215)",
+      "C": "About (230, 750)",
+      "D": "About (750, 230)"
+    },
+    "answer": "A",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "bboxes_to_centroids",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question232",
+    "source": "Sssunset/Earth-Bench",
+    "category": "autonomous planning",
+    "regime": "autonomous planning",
+    "modality": "RGB",
+    "images_dir": "benchmark/earth_bench_lite/images/question232",
+    "question": "A city planning department is analyzing satellite imagery to evaluate the distribution of sports facilities across urban neighborhoods. Calculate the centroid coordinates of all soccer-ball-fields in this image.",
+    "choices": {
+      "A": "[[2654, 1369]]",
+      "B": "[[1522, 811]]",
+      "C": "[[1522, 1369]]",
+      "D": "[[2654, 811]]"
+    },
+    "answer": "A",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "bboxes_to_centroids",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question236",
+    "source": "Sssunset/Earth-Bench",
+    "category": "autonomous planning",
+    "regime": "autonomous planning",
+    "modality": "RGB",
+    "images_dir": "benchmark/earth_bench_lite/images/question236",
+    "question": "Based on the following images, what is the distance between the two farthest plane in the image? (GSD = 0.14 m/px)",
+    "choices": {
+      "A": "About 265 m",
+      "B": "About 270 m",
+      "C": "About 275 m",
+      "D": "About 280 m"
+    },
+    "answer": "A",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "bboxes_to_centroids",
+        "args": {}
+      },
+      {
+        "tool": "centroid_distance_extremes",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question239",
+    "source": "Sssunset/Earth-Bench",
+    "category": "autonomous planning",
+    "regime": "autonomous planning",
+    "modality": "RGB",
+    "images_dir": "benchmark/earth_bench_lite/images/question239",
+    "question": "What is the distance between the two closest soccer ball fields in the image? (GSD = 0.28 m/px)",
+    "choices": {
+      "A": "About 200",
+      "B": "About 400",
+      "C": "About 600",
+      "D": "About 800"
+    },
+    "answer": "C",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "bboxes_to_centroids",
+        "args": {}
+      },
+      {
+        "tool": "centroid_distance_extremes",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question242",
+    "source": "Sssunset/Earth-Bench",
+    "category": "autonomous planning",
+    "regime": "autonomous planning",
+    "modality": "RGB",
+    "images_dir": "benchmark/earth_bench_lite/images/question242",
+    "question": "Based on the following images, determine how many buildings are ruined in the image.",
+    "choices": {
+      "A": "2",
+      "B": "3",
+      "C": "4",
+      "D": "5"
+    },
+    "answer": "C",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "count_connected_components",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question245",
+    "source": "Sssunset/Earth-Bench",
+    "category": "autonomous planning",
+    "regime": "autonomous planning",
+    "modality": "RGB",
+    "images_dir": "benchmark/earth_bench_lite/images/question245",
+    "question": "Determine the area change of the destroyed building. (GSD = 0.28 m/px)",
+    "choices": {
+      "A": "About 50",
+      "B": "About 150",
+      "C": "About 350",
+      "D": "About 550"
+    },
+    "answer": "B",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "calculate_area",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question248",
+    "source": "Sssunset/Earth-Bench",
+    "category": "autonomous planning",
+    "regime": "autonomous planning",
+    "modality": "RGB",
+    "images_dir": "benchmark/earth_bench_lite/images/question248",
+    "question": "Determine the centroid coordinates of the region that corresponds to: “The largest tennis court”",
+    "choices": {
+      "A": "About (350, 350)",
+      "B": "About (550, 550)",
+      "C": "About (750, 750)",
+      "D": "There isn't tennis court in the provided image."
+    },
+    "answer": "C",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "run_rgb_perception_model",
+        "args": {}
+      },
+      {
+        "tool": "bboxes_to_centroids",
+        "args": {}
+      }
+    ]
+  }
+]

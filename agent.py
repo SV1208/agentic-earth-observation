@@ -2,6 +2,7 @@
 
 import json
 import re
+import time
 
 from config import MAX_STEPS
 from llm_connector import LLMConnector
@@ -92,11 +93,14 @@ class EarthAgent:
         errors = []
         total_llm_latency = 0.0
         total_tool_latency = 0.0
+        llm_turns = 0
         final_text = ""
+        task_t0 = time.perf_counter()
 
         for step in range(1, self.max_steps + 1):
             llm_resp = self.connector.chat(messages, tools=self.tool_schemas)
             total_llm_latency += llm_resp["latency"]
+            llm_turns += 1
             tool_calls = llm_resp["tool_calls"]
 
             if not tool_calls:
@@ -135,6 +139,8 @@ class EarthAgent:
                     "ok": res["ok"],
                     "error_type": res["error_type"],
                     "tool_latency": res["latency"],
+                    "llm_turn_latency": llm_resp["latency"],
+                    "items_processed": res.get("items_processed", 1),
                 })
                 messages.append({
                     "role": "tool",
@@ -143,22 +149,36 @@ class EarthAgent:
                     "content": res["output"],
                 })
         else:
-            errors.append({"step": self.max_steps, "tool": None, "error_type": "max_steps_reached"})
+            errors.append({"step": self.max_steps, "tool": None, "error_type": "unaware_of_termination"})
             messages.append({
                 "role": "user",
                 "content": "Maximum tool steps reached. Provide your Final Answer now based on tool outputs.",
             })
             llm_resp = self.connector.chat(messages, tools=None)
             total_llm_latency += llm_resp["latency"]
+            llm_turns += 1
             final_text = llm_resp["content"]
 
         predicted_answer = extract_choice_answer(final_text, choices)
+        total_time_sec = round(time.perf_counter() - task_t0, 3)
+        batch_calls = sum(1 for t in trajectory if t.get("items_processed", 1) > 1)
+        single_calls = sum(1 for t in trajectory if t.get("items_processed", 1) == 1)
+        total_items = sum(t.get("items_processed", 0) for t in trajectory)
+        calls_saved = sum(max(0, t.get("items_processed", 1) - 1) for t in trajectory if t.get("items_processed", 1) > 1)
+
         return {
             "predicted_answer": predicted_answer,
             "raw_final_response": final_text,
             "trajectory": trajectory,
             "errors": errors,
             "num_tool_calls": len(trajectory),
+            "unique_tool_count": len({t["tool"] for t in trajectory}),
+            "llm_turns": llm_turns,
+            "total_time_sec": total_time_sec,
             "llm_latency_sec": round(total_llm_latency, 3),
             "tool_latency_sec": round(total_tool_latency, 3),
+            "batch_calls": batch_calls,
+            "single_calls": single_calls,
+            "total_items_processed": total_items,
+            "calls_saved_by_batching": calls_saved,
         }

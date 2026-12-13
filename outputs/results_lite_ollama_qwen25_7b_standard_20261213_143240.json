@@ -1,0 +1,148 @@
+{
+  "benchmark": "lite",
+  "questions_file": "C:\\Users\\Shivanshu\\Desktop\\minor_sem_7\\2. Agentic-Earth-Observation\\benchmark\\earth_bench_lite\\questions.json",
+  "model": "ollama_qwen25_7b",
+  "prompt_mode": "standard",
+  "summary": {
+    "overall": {
+      "count": 1,
+      "accuracy": 0.0,
+      "efficiency": 1.0,
+      "tao": 0.6667,
+      "tio": 0.3333,
+      "tem": 0.0,
+      "param_accuracy": 0.0,
+      "total_time_sec": 27.847,
+      "avg_time_per_question_sec": 27.847,
+      "total_llm_latency_sec": 27.817,
+      "total_tool_latency_sec": 0.029,
+      "benchmark_wall_time_sec": 27.847
+    },
+    "by_modality": {
+      "Spectrum": {
+        "count": 1,
+        "accuracy": 0.0,
+        "efficiency": 1.0,
+        "tao": 0.6667,
+        "tio": 0.3333,
+        "tem": 0.0,
+        "param_accuracy": 0.0,
+        "total_time_sec": 27.847,
+        "avg_time_per_question_sec": 27.847,
+        "total_llm_latency_sec": 27.817,
+        "total_tool_latency_sec": 0.029
+      }
+    },
+    "error_taxonomy": {
+      "file_hallucination": 1
+    }
+  },
+  "runs": [
+    {
+      "question": {
+        "id": "question2",
+        "source": "Sssunset/Earth-Bench",
+        "category": "Autonomous Planning",
+        "regime": "Autonomous Planning",
+        "modality": "Spectrum",
+        "images_dir": "benchmark/earth_bench_lite/images/question2",
+        "question": "The Chengdu Plain Agricultural Zone in Sichuan Province  is a crucial rice-producing region in southwestern China. On July 12, 2022, researchers analyzed MODIS-derived Land Surface Temperature (LST) and Enhanced Vegetation Index (EVI) data to assess drought conditions across the Chengdu Plain. Using a dryness index threshold of > 0.75 to indicate moderate water stress for rice crops, calculate the percentage of this agricultural area exceeded the critical value.",
+        "choices": {
+          "A": "12.87%",
+          "B": "22.40%",
+          "C": "28.07%",
+          "D": "36.56%"
+        },
+        "answer": "C",
+        "reference_steps": [
+          {
+            "tool": "list_images",
+            "args": {}
+          },
+          {
+            "tool": "compute_tvdi",
+            "args": {}
+          },
+          {
+            "tool": "calculate_threshold_ratio",
+            "args": {}
+          }
+        ]
+      },
+      "result": {
+        "predicted_answer": "A",
+        "raw_final_response": "The NDVI data for the Chengdu Plain Agricultural Zone on July 12, 2021, shows that nearly 100% of the agricultural area exceeded an NDVI value threshold indicative of moderate water stress (NDVI > 0.75). Given this result and the options provided:\n\nA. 12.87%\nB. 22.40%\nC. 28.07%\nD. 36.56%\n\nThe closest match to our calculated percentage is option A, which is 12.87%.\n\nFinal Answer: A",
+        "trajectory": [
+          {
+            "step": 1,
+            "tool": "calculate_threshold_ratio",
+            "args": {
+              "value_threshold": 0.75,
+              "mode": "above",
+              "image_paths": [
+                "benchmark/earth_bench_lite/images/question2/EVI_20220712.tif"
+              ]
+            },
+            "output": "FileNotFoundError: Input path not found: benchmark/earth_bench_lite/images/question2/EVI_20220712.tif",
+            "ok": false,
+            "error_type": "file_hallucination",
+            "tool_latency": 0.0003
+          },
+          {
+            "step": 2,
+            "tool": "list_images",
+            "args": {
+              "dir_path": "benchmark/earth_bench_lite/images/question2"
+            },
+            "output": "[\"benchmark/earth_bench_lite/images/question2/Sichuan_2021-07-12_LST.tif\", \"benchmark/earth_bench_lite/images/question2/Sichuan_2021-07-12_NDVI.tif\"]",
+            "ok": true,
+            "error_type": null,
+            "tool_latency": 0.0006
+          },
+          {
+            "step": 3,
+            "tool": "calculate_threshold_ratio",
+            "args": {
+              "image_paths": [
+                "benchmark/earth_bench_lite/images/question2/Sichuan_2021-07-12_NDVI.tif"
+              ],
+              "mode": "above",
+              "value_threshold": 0.75
+            },
+            "output": "{\"per_image\": [{\"path\": \"benchmark/earth_bench_lite/images/question2/Sichuan_2021-07-12_NDVI.tif\", \"percent\": 99.9604, \"exceeds_ratio_threshold\": false}], \"average_percent\": 99.9604}",
+            "ok": true,
+            "error_type": null,
+            "tool_latency": 0.028
+          }
+        ],
+        "errors": [
+          {
+            "step": 1,
+            "tool": "calculate_threshold_ratio",
+            "error_type": "file_hallucination"
+          }
+        ],
+        "num_tool_calls": 3,
+        "total_time_sec": 27.847,
+        "llm_latency_sec": 27.817,
+        "tool_latency_sec": 0.029
+      },
+      "evaluation": {
+        "id": "question2",
+        "modality": "Spectrum",
+        "accuracy": 0.0,
+        "efficiency": 1.0,
+        "tao": 0.6667,
+        "tio": 0.3333,
+        "tem": 0.0,
+        "param_accuracy": 0.0,
+        "time_taken_sec": 27.847,
+        "llm_latency_sec": 27.817,
+        "tool_latency_sec": 0.029,
+        "error_counts": {
+          "file_hallucination": 1
+        }
+      }
+    }
+  ]
+}
