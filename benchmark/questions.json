@@ -1,0 +1,192 @@
+[
+  {
+    "id": "question3",
+    "source": "Sssunset/Earth-Bench",
+    "regime": "Autonomous Planning",
+    "modality": "Products",
+    "images_dir": "benchmark/images/question3",
+    "question": "Based on the temperature and vegetation indicators (NDVI and LST) in the Yellow River Basin region from June to September 2023, calculate the number of spikes in the drought index, which may correspond to severe drought events.",
+    "choices": {
+      "A": "1",
+      "B": "2",
+      "C": "5",
+      "D": "6"
+    },
+    "answer": "B",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "compute_tvdi",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "count_spikes",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question52",
+    "source": "Sssunset/Earth-Bench",
+    "regime": "Autonomous Planning",
+    "modality": "Spectrum",
+    "images_dir": "benchmark/images/question52",
+    "question": "Using Landsat 8 TOA data (Band 10) for Death Valley National Park in June 2021, calculate the daily proportion of pixels with LST > 315 K and then compute the average of these proportions across all days in June.",
+    "choices": {
+      "A": "12.34%",
+      "B": "25.67%",
+      "C": "36.89%",
+      "D": "43.47%"
+    },
+    "answer": "D",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "estimate_lst_single_channel",
+        "args": {}
+      },
+      {
+        "tool": "calculate_threshold_ratio",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question112",
+    "source": "Sssunset/Earth-Bench",
+    "regime": "Autonomous Planning",
+    "modality": "Products",
+    "images_dir": "benchmark/images/question112",
+    "question": "Analyze the nighttime light intensity trend in Leon (2013-2024) using linear regression.",
+    "choices": {
+      "A": "Slope: 0.10; Intercept: 1.85",
+      "B": "Slope: 0.12; Intercept: 1.96",
+      "C": "Slope: 0.14; Intercept: 2.05",
+      "D": "Slope: 0.16; Intercept: 2.12"
+    },
+    "answer": "B",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "compute_linear_trend",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question186",
+    "source": "Sssunset/Earth-Bench",
+    "regime": "Autonomous Planning",
+    "modality": "Products",
+    "images_dir": "benchmark/images/question186",
+    "question": "Based on the built_volume_total data of Shanghai from 1980 to 2025, calculate the total change in building volume for Shanghai between 1985 and 2020 and compute the percentage change.",
+    "choices": {
+      "A": "The total change is 10,392.58 and the percentage change is 179.96%",
+      "B": "The total change is 5,777.68 and the percentage change is 100.34%",
+      "C": "The total change is 16,170.27 and the percentage change is 279.96%",
+      "D": "The total change is 8,392.58 and the percentage change is 159.96%",
+      "E": "The total change is 13,459.37 and the percentage change is 233.00%"
+    },
+    "answer": "A",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "calc_image_stats",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      },
+      {
+        "tool": "arithmetic_op",
+        "args": {}
+      }
+    ]
+  },
+  {
+    "id": "question191",
+    "source": "Sssunset/Earth-Bench",
+    "regime": "autonomous planning",
+    "modality": "RGB",
+    "images_dir": "benchmark/images/question191",
+    "question": "Based on the following images, every image belongs to {Airport, BareLand, BaseballField, Beach, Bridge, Center, Church, Commercial, DenseResidential, Desert, Farmland, Forest, Industrial, Meadow, MediumResidential, Mountain, Park, Parking, Playground, Pond, Port, RailwayStation, Resort, River, School, SparseResidential, Square, Stadium, StorageTanks, Viaduct}, determine the number of images captured in bareland areas.",
+    "choices": {
+      "A": "3",
+      "B": "8",
+      "C": "10",
+      "D": "6"
+    },
+    "answer": "A",
+    "reference_steps": [
+      {
+        "tool": "list_images",
+        "args": {}
+      },
+      {
+        "tool": "inspect_rgb_image",
+        "args": {}
+      },
+      {
+        "tool": "inspect_rgb_image",
+        "args": {}
+      },
+      {
+        "tool": "inspect_rgb_image",
+        "args": {}
+      },
+      {
+        "tool": "inspect_rgb_image",
+        "args": {}
+      },
+      {
+        "tool": "inspect_rgb_image",
+        "args": {}
+      },
+      {
+        "tool": "inspect_rgb_image",
+        "args": {}
+      },
+      {
+        "tool": "inspect_rgb_image",
+        "args": {}
+      },
+      {
+        "tool": "inspect_rgb_image",
+        "args": {}
+      },
+      {
+        "tool": "inspect_rgb_image",
+        "args": {}
+      },
+      {
+        "tool": "inspect_rgb_image",
+        "args": {}
+      },
+      {
+        "tool": "inspect_rgb_image",
+        "args": {}
+      }
+    ]
+  }
+]
