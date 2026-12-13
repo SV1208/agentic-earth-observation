@@ -13,44 +13,72 @@ SYSTEM_PROMPTS = {
         "You are Earth-Agent, a scientific Earth Observation assistant.\n"
         "You can process multiple image modalities (Spectrum bands, GeoTIFF Products, and RGB images) "
         "by calling the provided tools.\n\n"
-        "Rules:\n"
-        "1. First list and inspect available images in the input folder to identify which files/modalities "
-        "are relevant to the query. Ignore unrelated distractor images.\n"
-        "2. Use batch tool inputs when processing multiple dates or bands.\n"
-        "3. Never guess numeric results—always compute them with tools.\n"
-        "4. Stop calling tools once you have enough evidence and respond with:\n"
+        "STRICT RULES:\n"
+        "1. ALWAYS call `list_images` on the given Images folder FIRST. NEVER guess or invent filenames.\n"
+        "2. Use exact file paths returned by `list_images` (and `inspect_image_metadata` if unsure of bands/modalities).\n"
+        "3. Use batch tool inputs when processing multiple dates or bands.\n"
+        "4. For RGB scene classification/detection/counting/grounding/segmentation/change tasks, use `run_rgb_perception_model`.\n"
+        "5. NEVER fabricate, estimate, or hallucinate numeric values—only report values computed by successful tools.\n"
+        "6. STRICT ANSWER RULE: When multiple-choice options are given, you MUST choose ONLY ONE of the provided "
+        "option letters (e.g., A, B, C, D, or E). Do NOT invent new options, do NOT leave the answer blank, and do NOT "
+        "reply with only an explanation. Once you have tool results, stop calling tools and output:\n"
         "Final Answer: <OPTION_LETTER>"
     ),
     # Useful baseline for research experiments on improving local agentic capabilities.
     "structured": (
         "You are Earth-Agent, a scientific Earth Observation assistant.\n"
         "Follow this 4-stage workflow strictly:\n"
-        "Stage 1 (Discover & Select): Call `list_images` and `inspect_image_metadata` to inspect all files. "
-        "Select ONLY the files matching the required modality, band, or time period.\n"
+        "Stage 1 (Discover & Select): ALWAYS call `list_images` first, then `inspect_image_metadata` if needed. "
+        "Use ONLY exact file paths returned by `list_images`.\n"
         "Stage 2 (Derive): Run Index or Inversion tools if raw bands need conversion (e.g., NDVI, LST, TVDI).\n"
-        "Stage 3 (Quantify): Run Perception, Statistics, or Analysis tools to get exact numbers.\n"
-        "Stage 4 (Verify & Answer): Match the computed value against the options and stop immediately.\n"
-        "When done, output ONLY a brief summary followed by:\n"
+        "Stage 3 (Quantify): Run Perception (`run_rgb_perception_model`, etc.), Statistics, or Analysis tools for exact numbers.\n"
+        "Stage 4 (Verify & Answer): Compare the computed number strictly against the given options and stop immediately.\n"
+        "STRICT ANSWER RULE: You MUST pick ONLY ONE of the provided option letters (A, B, C, D, or E). "
+        "Never invent values outside the options. End your response with ONLY:\n"
         "Final Answer: <OPTION_LETTER>"
     ),
 }
 
 
+def _build_choice_schema(choices: dict[str, str] | None) -> dict | None:
+    """Build a strict JSON Schema restricting `answer` to one of the valid option letters."""
+    if not choices:
+        return None
+    return {
+        "type": "object",
+        "properties": {
+            "answer": {"type": "string", "enum": sorted(choices.keys())},
+        },
+        "required": ["answer"],
+        "additionalProperties": False,
+    }
+
+
 def extract_choice_answer(text: str, choices: dict | None) -> str:
     """Extract the predicted option letter (e.g., 'A', 'B', 'C', 'D') from model output."""
+    cleaned = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL).strip()
     if not choices:
-        return text.strip()
+        return cleaned
+    # 1. Check structured JSON output {"answer": "C", ...}
+    if cleaned.startswith("{"):
+        try:
+            obj = json.loads(cleaned)
+            ans = str(obj.get("answer", "")).strip().upper()
+            if ans in choices:
+                return ans
+        except json.JSONDecodeError:
+            pass
     valid_letters = "".join(sorted(choices.keys()))
     patterns = [
-        rf"Final\s*Answer\s*[:\-]?\s*\**\s*([{valid_letters}])\b",
-        rf"\bAnswer\s*[:\-]\s*\**\s*([{valid_letters}])\b",
-        rf"^\s*([{valid_letters}])\s*[\.\)]?$",
+        rf"Final\s*Answer\s*[:\-]?\s*\**\s*[\[\(]?([{valid_letters}])[\]\)]?\b",
+        rf"\b(?:Answer|Option|Choice)\s*[:\-]\s*\**\s*[\[\(]?([{valid_letters}])[\]\)]?\b",
+        rf"^\s*[\[\(]?([{valid_letters}])[\]\)]?\s*[\.\):]?$",
     ]
     for pat in patterns:
-        matches = re.findall(pat, text, flags=re.IGNORECASE | re.MULTILINE)
+        matches = re.findall(pat, cleaned, flags=re.IGNORECASE | re.MULTILINE)
         if matches:
             return matches[-1].upper()
-    return text.strip()
+    return cleaned
 
 
 class EarthAgent:
@@ -79,8 +107,13 @@ class EarthAgent:
             user_lines.append(f"Uploaded image paths: {json.dumps(image_paths)}")
         if choices:
             formatted = "\n".join(f"{k}. {v}" for k, v in choices.items())
+            allowed_str = "/".join(sorted(choices.keys()))
             user_lines.append(f"Options:\n{formatted}")
-            user_lines.append("Choose the best option and end with 'Final Answer: <LETTER>'.")
+            user_lines.append(
+                f"MANDATORY: Select ONLY ONE of the given options ({allowed_str}). "
+                "Do NOT invent an answer outside these choices and do NOT end with prose alone. "
+                "Your final line MUST be: Final Answer: <LETTER>"
+            )
         else:
             user_lines.append("End with 'Final Answer: <ANSWER>'.")
 
@@ -90,6 +123,7 @@ class EarthAgent:
         ]
 
         trajectory = []
+        model_outputs = []
         errors = []
         total_llm_latency = 0.0
         total_tool_latency = 0.0
@@ -102,6 +136,14 @@ class EarthAgent:
             total_llm_latency += llm_resp["latency"]
             llm_turns += 1
             tool_calls = llm_resp["tool_calls"]
+            model_outputs.append({
+                "turn": llm_turns,
+                "content": llm_resp["content"],
+                "reasoning": llm_resp.get("reasoning", ""),
+                "tool_calls": tool_calls,
+                "raw_message": llm_resp.get("raw_message"),
+                "latency_sec": llm_resp["latency"],
+            })
 
             if not tool_calls:
                 final_text = llm_resp["content"]
@@ -133,6 +175,7 @@ class EarthAgent:
 
                 trajectory.append({
                     "step": step,
+                    "model_output": llm_resp["content"],
                     "tool": tc["name"],
                     "args": tc["arguments"],
                     "output": res["output"],
@@ -150,16 +193,58 @@ class EarthAgent:
                 })
         else:
             errors.append({"step": self.max_steps, "tool": None, "error_type": "unaware_of_termination"})
+            choice_schema = _build_choice_schema(choices)
             messages.append({
                 "role": "user",
-                "content": "Maximum tool steps reached. Provide your Final Answer now based on tool outputs.",
+                "content": (
+                    "Maximum tool steps reached. Provide your Final Answer now based on tool outputs."
+                    + (f" Return JSON matching schema {json.dumps(choice_schema)}." if choice_schema else "")
+                ),
             })
-            llm_resp = self.connector.chat(messages, tools=None)
+            llm_resp = self.connector.chat(messages, tools=None, response_schema=choice_schema)
             total_llm_latency += llm_resp["latency"]
             llm_turns += 1
             final_text = llm_resp["content"]
+            model_outputs.append({
+                "turn": llm_turns,
+                "content": llm_resp["content"],
+                "reasoning": llm_resp.get("reasoning", ""),
+                "tool_calls": [],
+                "raw_message": llm_resp.get("raw_message"),
+                "latency_sec": llm_resp["latency"],
+            })
 
         predicted_answer = extract_choice_answer(final_text, choices)
+        format_repair_used = False
+        if choices and predicted_answer not in choices:
+            format_repair_used = True
+            allowed_str = ", ".join(sorted(choices.keys()))
+            choice_schema = _build_choice_schema(choices)
+            messages.append({"role": "assistant", "content": final_text})
+            messages.append({
+                "role": "user",
+                "content": (
+                    f"Your response did not select one of the valid option letters ({allowed_str}). "
+                    f"Return a JSON object matching schema {json.dumps(choice_schema)} choosing ONLY one option from {{{allowed_str}}}."
+                ),
+            })
+            repair_resp = self.connector.chat(messages, tools=None, response_schema=choice_schema)
+            total_llm_latency += repair_resp["latency"]
+            llm_turns += 1
+            model_outputs.append({
+                "turn": llm_turns,
+                "content": repair_resp["content"],
+                "reasoning": repair_resp.get("reasoning", ""),
+                "tool_calls": [],
+                "raw_message": repair_resp.get("raw_message"),
+                "latency_sec": repair_resp["latency"],
+                "format_repair": True,
+            })
+            repaired_ans = extract_choice_answer(repair_resp["content"], choices)
+            if repaired_ans in choices:
+                predicted_answer = repaired_ans
+                final_text = f"{final_text}\n\n[Structured Format Output]\n{repair_resp['content']}".strip()
+
         total_time_sec = round(time.perf_counter() - task_t0, 3)
         batch_calls = sum(1 for t in trajectory if t.get("items_processed", 1) > 1)
         single_calls = sum(1 for t in trajectory if t.get("items_processed", 1) == 1)
@@ -169,6 +254,8 @@ class EarthAgent:
         return {
             "predicted_answer": predicted_answer,
             "raw_final_response": final_text,
+            "format_repair_used": format_repair_used,
+            "model_outputs": model_outputs,
             "trajectory": trajectory,
             "errors": errors,
             "num_tool_calls": len(trajectory),

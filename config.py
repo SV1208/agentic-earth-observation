@@ -13,6 +13,7 @@ WORKSPACE_DIR = OUTPUT_DIR / "workspace"
 MAX_STEPS = 12
 TEMPERATURE = 0.0
 REQUEST_TIMEOUT = 120
+OLLAMA_NUM_CTX = 16384
 
 # Swap models easily by passing --model <preset_name> or editing DEFAULT_MODEL.
 # All presets use the OpenAI-compatible /v1/chat/completions endpoint.
@@ -29,6 +30,20 @@ MODEL_PRESETS = {
         "provider": "ollama",
         "base_url": "http://localhost:11434/v1",
         "model": "qwen3:4b",
+        "api_key": "ollama",
+        "supports_vision": False,
+    },
+    "ollama_qwen35_4b": {
+        "provider": "ollama",
+        "base_url": "http://localhost:11434/v1",
+        "model": "qwen3.5:4b",
+        "api_key": "ollama",
+        "supports_vision": False,
+    },
+    "ollama_granite4_3b": {
+        "provider": "ollama",
+        "base_url": "http://localhost:11434/v1",
+        "model": "granite4:3b",
         "api_key": "ollama",
         "supports_vision": False,
     },

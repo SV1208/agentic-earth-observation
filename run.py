@@ -3,6 +3,7 @@
 import argparse
 import json
 import time
+import traceback
 from datetime import datetime
 from pathlib import Path
 
@@ -11,6 +12,17 @@ from config import DEFAULT_MODEL, LITE_QUESTIONS_FILE, MAX_STEPS, MODEL_PRESETS,
 from evaluator import evaluate_single, summarize_results
 from llm_connector import LLMConnector
 from tools import TOOL_REGISTRY
+
+
+def _fmt_duration(seconds: float) -> str:
+    secs = max(0, int(round(seconds)))
+    h, rem = divmod(secs, 3600)
+    m, s = divmod(rem, 60)
+    if h:
+        return f"{h}h {m:02d}m {s:02d}s"
+    if m:
+        return f"{m}m {s:02d}s"
+    return f"{seconds:.1f}s"
 
 
 def _resolve_questions_file(args) -> Path:
@@ -34,22 +46,81 @@ def run_benchmark(args) -> None:
     connector = LLMConnector(args.model)
     agent = EarthAgent(connector, max_steps=args.max_steps, prompt_mode=args.prompt_mode)
 
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    safe_model = args.model.replace(":", "_").replace("/", "_")
+    out_path = OUTPUT_DIR / f"results_{args.benchmark}_{safe_model}_{args.prompt_mode}_{ts}.json"
+
     run_records = []
     eval_records = []
+    skipped_questions = []
     bench_t0 = time.perf_counter()
+    total_q = len(questions)
 
-    for q in questions:
-        cat = q.get("category") or q.get("regime") or "EO"
-        print(f"\n=== [{q['id']}] ({q.get('modality', 'EO')} | {cat}) ===")
-        print(f"Question: {q['question']}")
-        res = agent.run(
-            question=q["question"],
-            images_dir=q["images_dir"],
-            choices=q.get("choices"),
+    def _save_log(current_summary: dict) -> None:
+        out_path.write_text(
+            json.dumps(
+                {
+                    "benchmark": args.benchmark,
+                    "questions_file": str(qfile),
+                    "model": args.model,
+                    "prompt_mode": args.prompt_mode,
+                    "skipped_questions": skipped_questions,
+                    "summary": current_summary,
+                    "runs": run_records,
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
         )
+
+    for idx, q in enumerate(questions, start=1):
+        cat = q.get("category") or q.get("regime") or "EO"
+        print(f"\n=== [{idx}/{total_q}] [{q['id']}] ({q.get('modality', 'EO')} | {cat}) ===")
+        print(f"Question: {q['question']}")
+        q_t0 = time.perf_counter()
+        try:
+            res = agent.run(
+                question=q["question"],
+                images_dir=q["images_dir"],
+                choices=q.get("choices"),
+            )
+            res.setdefault("status", "completed")
+        except Exception as exc:
+            err_msg = f"{type(exc).__name__}: {exc}"
+            tb_str = traceback.format_exc()
+            q_elapsed = round(time.perf_counter() - q_t0, 3)
+            print(f"[SKIPPED DUE TO ERROR] {q['id']}: {err_msg} (moving to next question)", flush=True)
+            skipped_questions.append({"id": q["id"], "modality": q.get("modality"), "error": err_msg})
+            res = {
+                "status": "skipped_due_to_error",
+                "predicted_answer": "ERROR",
+                "raw_final_response": "",
+                "exception": err_msg,
+                "traceback": tb_str,
+                "model_outputs": [],
+                "trajectory": [],
+                "errors": [{"step": 0, "tool": None, "error_type": "system_error", "detail": err_msg}],
+                "num_tool_calls": 0,
+                "unique_tool_count": 0,
+                "llm_turns": 0,
+                "total_time_sec": q_elapsed,
+                "llm_latency_sec": 0.0,
+                "tool_latency_sec": 0.0,
+                "batch_calls": 0,
+                "single_calls": 0,
+                "total_items_processed": 0,
+                "calls_saved_by_batching": 0,
+            }
+
         ev = evaluate_single(res, q)
         run_records.append({"question": q, "result": res, "evaluation": ev})
         eval_records.append(ev)
+
+        elapsed = time.perf_counter() - bench_t0
+        remaining = total_q - idx
+        avg_per_q = elapsed / idx
+        eta = avg_per_q * remaining
 
         print(
             f"Predicted: {res['predicted_answer']} | GT: {q['answer']} | "
@@ -57,31 +128,20 @@ def run_benchmark(args) -> None:
             f"Time: {ev['time_taken_sec']}s (LLM: {ev['llm_latency_sec']}s, Tools: {ev['tool_latency_sec']}s) | "
             f"TAO: {ev['tao']} | TIO: {ev['tio']} | TEM: {ev['tem']} | Errors: {ev['error_counts']}"
         )
+        print(
+            f"Progress: {idx}/{total_q} done | {remaining} remaining | Skipped: {len(skipped_questions)} | "
+            f"Spent: {_fmt_duration(elapsed)} | Avg/Q: {avg_per_q:.1f}s | Est. Remaining: {_fmt_duration(eta)}",
+            flush=True,
+        )
+        # Incremental checkpoint save after each question
+        _save_log(summarize_results(eval_records, benchmark_wall_time_sec=elapsed))
 
     bench_wall_time = time.perf_counter() - bench_t0
     summary = summarize_results(eval_records, benchmark_wall_time_sec=bench_wall_time)
+    _save_log(summary)
     print("\n=== Benchmark Summary ===")
     print(json.dumps(summary, indent=2))
     print(f"Total Benchmark Time: {summary['latency_and_batch_analysis']['benchmark_wall_time_sec']}s")
-
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-    safe_model = args.model.replace(":", "_").replace("/", "_")
-    out_path = OUTPUT_DIR / f"results_{args.benchmark}_{safe_model}_{args.prompt_mode}_{ts}.json"
-    out_path.write_text(
-        json.dumps(
-            {
-                "benchmark": args.benchmark,
-                "questions_file": str(qfile),
-                "model": args.model,
-                "prompt_mode": args.prompt_mode,
-                "summary": summary,
-                "runs": run_records,
-            },
-            indent=2,
-        ),
-        encoding="utf-8",
-    )
     print(f"Saved trace and metrics to: {out_path}")
 
 

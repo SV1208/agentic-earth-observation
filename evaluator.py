@@ -25,6 +25,8 @@ def evaluate_single(result: dict, question: dict) -> dict:
     common_meta = {
         "id": question["id"],
         "modality": question.get("modality", "Unknown"),
+        "skipped": bool(result.get("exception")),
+        "exception": result.get("exception"),
         "accuracy": acc,
         "num_tool_calls": len(pred_tools),
         "unique_tool_count": len(set(pred_tools)),
@@ -196,9 +198,15 @@ def summarize_results(eval_records: list[dict], benchmark_wall_time_sec: float |
             "avg_time_per_question_sec": _avg([r.get("time_taken_sec") for r in rows]),
         }
 
+    skipped_list = [
+        {"id": r["id"], "modality": r.get("modality"), "exception": r.get("exception")}
+        for r in eval_records
+        if r.get("skipped")
+    ]
     return {
         "overall": _agg(eval_records),
         "by_modality": {mod: _agg(rows) for mod, rows in by_modality.items()},
+        "skipped_questions": {"count": len(skipped_list), "items": skipped_list},
         "fine_grained_error_analysis": _fine_grained_error_analysis(eval_records),
         "latency_and_batch_analysis": _latency_and_batch_analysis(eval_records, benchmark_wall_time_sec),
         "scalability_analysis": _scalability_analysis(eval_records),
